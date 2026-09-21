@@ -1,45 +1,138 @@
+tap "66hex/frame", "https://github.com/66HEX/homebrew-frame"
 tap "charmbracelet/tap"
+tap "gromgit/brewtils"
+tap "hashicorp/tap"
+tap "minio/aistor"
 tap "remoteoss/tap"
+# Run your GitHub Actions locally
 brew "act"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
+# Extendable version manager with support for Ruby, Node.js, Erlang & more
 brew "asdf"
+# Official Amazon AWS command-line interface
 brew "awscli"
-brew "ccusage"
-brew "cocoapods"
-brew "docker"
-brew "ffmpeg"
-brew "flyctl"
+# GNU internationalization (i18n) and localization (l10n) library
 brew "gettext"
-brew "git-lfs"
-brew "helm"
-brew "htop"
-brew "imagemagick"
-brew "just"
-brew "kustomize"
-brew "llama.cpp"
-brew "mistral-vibe"
-brew "mkcert"
+# CLI tool for analyzing Claude Code usage from local JSONL files
+brew "ccusage"
+# Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
+brew "clang-format"
+# Tool for emulating mouse and keyboard events
+brew "cliclick"
+# Cross-platform make
+brew "cmake"
+# Dependency manager for Cocoa projects
+brew "cocoapods"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Static analysis of C and C++ code
+brew "cppcheck"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# High-performance ray tracing kernels
+brew "embree"
+# Speech synthesizer that supports more than hundred languages and accents
+brew "espeak-ng"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Command-line tools for fly.io services
+brew "flyctl"
+# Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Interact with Google Gemini AI models from the command-line
+brew "gemini-cli"
+# GitHub command-line tool
+brew "gh"
+# Git extension for versioning large files
+brew "git-lfs"
+# Autonomous agent orchestrator for long-running coding tasks
+brew "gnhf"
+# Kubernetes package manager
+brew "helm"
+# Improved top (interactive process viewer)
+brew "htop"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Feature-rich interactive Jira CLI
+brew "jira-cli"
+# Handy way to save and run project-specific commands
+brew "just"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
+# Template-free customization of Kubernetes YAML manifests
+brew "kustomize"
+# LLM inference in C/C++
+brew "llama.cpp"
+# Minimal CLI coding agent
+brew "mistral-vibe"
+# Simple tool to make locally trusted development certificates
+brew "mkcert"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
+# AI coding agent, built for the terminal
 brew "opencode"
-brew "postgresql@18", link: true
+# Development kit for the Java programming language
+brew "openjdk@17"
+# Drop-in replacement for Terraform. Infrastructure as Code Tool
+brew "opentofu"
+# Object-relational database system
+brew "postgresql@18", restart_service: :changed, link: true
+# Interpreted, interactive, object-oriented programming language
 brew "python@3.12"
+# Interpreted, interactive, object-oriented programming language
 brew "python@3.13"
+# Cross-platform application and UI framework
+brew "qt"
+# Rust toolchain installer
 brew "rustup"
+# Easiest, most secure way to use WireGuard and 2FA
+brew "tailscale", restart_service: :changed
+# Text interface for Git repositories
 brew "tig"
+# Program that allows you to count code, quickly
+brew "tokei"
+# CLI to make developing on Twitch easier
 brew "twitch-cli"
+# Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Feature-rich command-line audio/video downloader
 brew "yt-dlp"
+# Fast static site generator in a single binary with everything built-in
 brew "zola"
-brew "charmbracelet/tap/freeze"
-brew "remoteoss/tap/dexter"
+# Vault
+brew "hashicorp/tap/vault", trusted: true
+# Enterprise MinIO Client for object storage and filesystems
+brew "minio/aistor/mc", trusted: true
+# GraphQL client
 cask "altair-graphql-client"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# Chromium based browser
 cask "arc"
+# Multi-track audio editor and recorder
 cask "audacity"
+# 3D creation suite
+cask "blender"
+# Automated testing of webapps for Google Chrome
 cask "chromedriver"
+# Free and open-source web browser
 cask "chromium"
+# Anthropic's official Claude AI desktop app
 cask "claude"
+# Download and manage your addons and mods
+cask "curseforge"
+# Write, edit, and chat about your code with AI
 cask "cursor"
+# Server and cloud storage browser
 cask "cyberduck"
+# Voice and text chat software
 cask "discord"
+# Assign keys, and then decorate and label them
+cask "elgato-stream-deck"
+# Launcher for *Epic Games* games
+cask "epic-games"
+# UI toolkit for building applications for mobile, web and desktop
 cask "flutter"
 cask "font-gothic-a1"
 cask "font-lato"
@@ -48,35 +141,65 @@ cask "font-noto-sans"
 cask "font-noto-sans-cjk"
 cask "font-noto-sans-gothic"
 cask "font-roboto"
+# High-performance media conversion utility
+cask "66hex/frame/frame", trusted: true
+# Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
+# Speech-to-text and meeting transcription tool
+cask "ghostpepper"
+# 2D and 3D game engine
 cask "godot"
+# Game client
 cask "gog-galaxy"
+# Vector graphics editor
 cask "inkscape"
+# Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
+# Free and open-source painting and sketching program
 cask "krita"
+# Wallet desktop application to maintain multiple cryptocurrencies
 cask "ledger-wallet"
+# Free cross-platform office suite, fresh version
 cask "libreoffice"
+# Music tracker compatible with FT2
 cask "milkytracker"
+# Run Stable Diffusion natively
 cask "mochi-diffusion"
+# Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
+# Open-source software for live streaming and screen recording
 cask "obs"
+# Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Desktop application for Open WebUI
 cask "open-webui"
+# Cross-platform video editor
 cask "openshot-video-editor"
+# Client for Proton Drive
 cask "proton-drive"
+# Team communication and collaboration software
 cask "slack"
+# Music streaming service
+cask "spotify"
+# Video game digital distribution service
 cask "steam"
+# Native GUI tool for relational databases
 cask "tableplus"
+# Open-source BitTorrent client
 cask "transmission"
+# Open-source code editor
 cask "visual-studio-code"
+# Multimedia player
 cask "vlc"
+# Resources for Wacom tablets
 cask "wacom-tablet"
+# Multiplayer code editor
 cask "zed"
+# Gecko based web browser
 cask "zen"
 vscode "1yib.rust-bundle"
 vscode "adpyke.vscode-sql-formatter"
 vscode "alexisvt.flutter-snippets"
-vscode "anthropic.claude-code"
 vscode "bradlc.vscode-tailwindcss"
 vscode "dart-code.dart-code"
 vscode "dart-code.flutter"
@@ -101,5 +224,11 @@ vscode "sdras.night-owl"
 vscode "shd101wyy.markdown-preview-enhanced"
 vscode "shopify.ruby-lsp"
 vscode "wayou.vscode-todo-highlight"
+cargo "bevy_cli", source: "https://github.com/TheBevyFlock/bevy_cli?branch=main"
+cargo "wasm-bindgen-cli"
+cargo "wasm-opt"
+uv "graphifyy"
+uv "specify-cli", source: "git+https://github.com/github/spec-kit.git@v0.9.0"
 npm "@anthropic-ai/claude-code"
+npm "@elgato/cli"
 npm "sass"
