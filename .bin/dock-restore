@@ -1,0 +1,62 @@
+#!/bin/bash
+
+# Restore the Dock layout saved by dock-dump, then reload the Dock.
+# Tiles pointing to an app or folder that no longer exists are skipped.
+# The Dock as it was before the restore is kept in $TMPDIR, to undo with `defaults import`.
+# Usage: dock-restore [-i <file>] [--dry-run]   (default: <dotfiles>/.macos/dock.plist)
+
+set -euo pipefail
+
+INPUT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)/.macos/dock.plist"
+DRY_RUN=false
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    -i) INPUT=$2; shift 2 ;;
+    --dry-run) DRY_RUN=true; shift ;;
+    *) echo "Usage: dock-restore [-i <file>] [--dry-run]" >&2; exit 1 ;;
+  esac
+done
+
+if [ ! -f "$INPUT" ]; then
+  echo "No Dock snapshot at $INPUT, run dock-dump first." >&2
+  exit 1
+fi
+
+SNAPSHOT=$(mktemp)
+CURRENT=$(mktemp)
+trap 'rm -f "$SNAPSHOT" "$CURRENT"' EXIT
+cp "$INPUT" "$SNAPSHOT"
+
+# Walk backwards so removing a tile does not shift the ones left to check.
+for list in persistent-apps persistent-others; do
+  count=$(plutil -extract "$list" raw "$SNAPSHOT" 2>/dev/null || echo 0)
+  for ((i = count - 1; i >= 0; i--)); do
+    label=$(plutil -extract "$list.$i.tile-data.file-label" raw "$SNAPSHOT" 2>/dev/null || echo "(spacer)")
+    url=$(plutil -extract "$list.$i.tile-data.file-data._CFURLString" raw "$SNAPSHOT" 2>/dev/null || true)
+    path=${url#file://}
+    path=$(printf '%b' "${path//%/\\x}")
+    if [ -n "$url" ] && [ ! -e "$path" ]; then
+      echo "  skip    $list: $label ($path is missing)"
+      plutil -remove "$list.$i" "$SNAPSHOT"
+    else
+      echo "  restore $list: $label"
+    fi
+  done
+done
+
+$DRY_RUN && exit 0
+
+defaults export com.apple.dock "$CURRENT"
+BACKUP="${TMPDIR%/}/dock-before-restore-$(date +%Y%m%d-%H%M%S).plist"
+cp "$CURRENT" "$BACKUP"
+
+for key in persistent-apps persistent-others tilesize orientation autohide magnification largesize show-recents; do
+  if value=$(plutil -extract "$key" xml1 -o - "$SNAPSHOT" 2>/dev/null); then
+    plutil -replace "$key" -xml "$value" "$CURRENT"
+  fi
+done
+
+defaults import com.apple.dock "$CURRENT"
+killall Dock
+echo "Dock restored from $INPUT (previous Dock saved to $BACKUP)"

@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Save the Dock layout (pinned apps, stacks, size, position) to a plist snapshot,
+# so dock-restore can bring it back after the MDM resets the Dock.
+# Usage: dock-dump [-o <file>]   (default: <dotfiles>/.macos/dock.plist)
+
+set -euo pipefail
+
+KEYS=(persistent-apps persistent-others tilesize orientation autohide magnification largesize show-recents)
+OUTPUT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)/.macos/dock.plist"
+
+while getopts "o:" opt; do
+  case $opt in
+    o) OUTPUT=$OPTARG ;;
+    *) echo "Usage: dock-dump [-o <file>]" >&2; exit 1 ;;
+  esac
+done
+
+CURRENT=$(mktemp)
+SNAPSHOT=$(mktemp)
+trap 'rm -f "$CURRENT" "$SNAPSHOT"' EXIT
+
+defaults export com.apple.dock "$CURRENT"
+plutil -create xml1 "$SNAPSHOT"
+for key in "${KEYS[@]}"; do
+  if value=$(plutil -extract "$key" xml1 -o - "$CURRENT" 2>/dev/null); then
+    plutil -insert "$key" -xml "$value" "$SNAPSHOT"
+  fi
+done
+
+[ -f "$OUTPUT" ] && cp "$OUTPUT" "$OUTPUT.bak"
+mkdir -p "$(dirname "$OUTPUT")"
+mv "$SNAPSHOT" "$OUTPUT"
+
+echo "Saved Dock layout to $OUTPUT"
+for list in persistent-apps persistent-others; do
+  count=$(plutil -extract "$list" raw "$OUTPUT" 2>/dev/null || echo 0)
+  for ((i = 0; i < count; i++)); do
+    label=$(plutil -extract "$list.$i.tile-data.file-label" raw "$OUTPUT" 2>/dev/null || echo "(spacer)")
+    echo "  $list: $label"
+  done
+done
